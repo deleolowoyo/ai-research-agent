@@ -42,6 +42,13 @@ class Config(BaseModel):
         default="",
         description="Anthropic API key.  Required for all agent operations.",
     )
+    tavily_api_key: str = Field(
+        default="",
+        description=(
+            "Tavily API key.  Optional — enables real web search.  "
+            "Without it, web_search falls back to simulated results."
+        ),
+    )
 
     # ── Model selection ──────────────────────────────────────────────────────
     default_model: str = Field(
@@ -110,6 +117,7 @@ class Config(BaseModel):
         """
         return cls(
             anthropic_api_key=os.getenv("ANTHROPIC_API_KEY", ""),
+            tavily_api_key=os.getenv("TAVILY_API_KEY", ""),
             default_model=os.getenv("DEFAULT_MODEL", "claude-sonnet-4-20250514"),
             max_agent_steps=int(os.getenv("MAX_AGENT_STEPS", "10")),
             verbose=os.getenv("VERBOSE", "true"),  # coerced by validator
@@ -154,6 +162,14 @@ class Config(BaseModel):
             warnings.append(
                 "[CONFIG WARNING] ANTHROPIC_API_KEY does not look like a valid "
                 "Anthropic key (expected prefix 'sk-ant-').  Double-check the value."
+            )
+
+        # ── Tavily key ────────────────────────────────────────────────────────
+        if not cfg.tavily_api_key:
+            warnings.append(
+                "[CONFIG WARNING] TAVILY_API_KEY is not set.  "
+                "web_search will use simulated results instead of live web data.  "
+                "Get a free key at https://tavily.com and add it to .env."
             )
 
         # ── Model ─────────────────────────────────────────────────────────────

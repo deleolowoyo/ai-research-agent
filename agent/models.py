@@ -187,3 +187,9 @@ class AgentResponse(BaseModel):
     answer: str = Field(
         description="The agent's synthesised, evidence-based answer to the question.",
     )
+    steps: list[AgentStep] = Field(
+        default_factory=list,
+        description="Full audit trail of every Plan → Act → Observe step taken "
+                    "during this research run.  Empty when the model answered in "
+                    "the planning phase without entering the main loop.",
+    )

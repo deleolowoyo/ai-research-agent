@@ -1,30 +1,24 @@
 """
 agent/__init__.py – Public surface of the agent package.
 
-Re-exports the primary symbols that callers outside this package need so
-they can write:
+Exposes the primary symbols callers need so they can write:
 
-    from agent import ResearchAgent, tool_registry
+    from agent import ResearchAgent
+    from agent import AgentResponse, ResearchPlan
 
-instead of reaching into submodules directly.  Actual implementations live
-in the submodules below; this file only does import re-exporting once those
-modules are implemented.
+instead of reaching into submodules directly.  Implementation lives in:
 
-Submodule summary:
     core.py    – ResearchAgent class and the main agentic loop.
-    tools.py   – Tool definitions and the ToolRegistry used by the agent.
+    tools.py   – Tool definitions, implementations, and ToolRegistry.
     prompts.py – System-prompt templates kept separate from business logic.
-    models.py  – Pydantic data models shared across the package.
+    models.py  – Pydantic v2 data models shared across the package.
 """
 
-# TODO: uncomment once submodules are implemented.
-# from agent.core import ResearchAgent
-# from agent.tools import tool_registry
-# from agent.models import ResearchRequest, ResearchResult
+from agent.core import ResearchAgent
+from agent.models import AgentResponse, ResearchPlan
 
 __all__: list[str] = [
-    # "ResearchAgent",
-    # "tool_registry",
-    # "ResearchRequest",
-    # "ResearchResult",
+    "ResearchAgent",
+    "AgentResponse",
+    "ResearchPlan",
 ]
